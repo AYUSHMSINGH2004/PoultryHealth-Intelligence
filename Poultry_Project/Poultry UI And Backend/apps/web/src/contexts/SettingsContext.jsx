@@ -25,10 +25,10 @@ export const SettingsProvider = ({ children }) => {
     const clean = sanitizeUrl(saved);
     try {
       localStorage.setItem('fastapi_server_url', clean);
-    } catch (e) {}
+    } catch (e) { }
     return clean;
   });
-  
+
   const [isConnected, setIsConnected] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
 
@@ -36,22 +36,28 @@ export const SettingsProvider = ({ children }) => {
     const clean = sanitizeUrl(url);
     try {
       localStorage.setItem('fastapi_server_url', clean);
-    } catch (e) {}
+    } catch (e) { }
     setServerUrlState(clean);
   };
 
   const checkConnection = async () => {
     setIsChecking(true);
-    const targetUrl = sanitizeUrl(serverUrl);
+    let targetUrl = sanitizeUrl(serverUrl);
+    if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      if (serverUrl.includes('127.0.0.1') || serverUrl.includes('localhost')) {
+        targetUrl = '/api';
+      }
+    }
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4000);
-      
-      const response = await fetch(`${targetUrl}/`, {
+
+      const checkEndpoint = targetUrl.endsWith('/') ? targetUrl : `${targetUrl}/`;
+      const response = await fetch(checkEndpoint, {
         method: 'GET',
         signal: controller.signal
       });
-      
+
       clearTimeout(timeoutId);
       setIsConnected(response.ok);
       return response.ok;
@@ -70,7 +76,7 @@ export const SettingsProvider = ({ children }) => {
     }
     try {
       localStorage.setItem('fastapi_server_url', clean);
-    } catch (e) {}
+    } catch (e) { }
     checkConnection();
   }, [serverUrl]);
 

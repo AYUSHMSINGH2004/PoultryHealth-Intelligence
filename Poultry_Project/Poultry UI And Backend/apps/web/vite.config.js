@@ -288,11 +288,23 @@ export default defineConfig({
 	],
 	server: {
 		port: 3000,
+		host: '0.0.0.0',
 		cors: true,
+		allowedHosts: true,
+		proxy: {
+			'/analyze': {
+				target: 'http://127.0.0.1:8000',
+				changeOrigin: true,
+			},
+			'/api': {
+				target: 'http://127.0.0.1:8000',
+				changeOrigin: true,
+				rewrite: (path) => path.replace(/^\/api/, ''),
+			},
+		},
 		headers: {
 			'Cross-Origin-Embedder-Policy': 'credentialless',
 		},
-		allowedHosts: true,
 	},
 	resolve: {
 		extensions: ['.jsx', '.js', '.tsx', '.ts', '.json', ],

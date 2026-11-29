@@ -21,7 +21,7 @@ const PredictPage = () => {
   const [analysisResult, setAnalysisResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  
+
   const { toast } = useToast();
 
   const handleImageSelect = (imageData) => {
@@ -40,9 +40,14 @@ const PredictPage = () => {
       formData.append('image', uploadedImage.file);
 
       // Calling the FastAPI server
-      const rawUrl = (serverUrl || 'http://127.0.0.1:8000').trim();
-      const backendBase = rawUrl.replace(/0\.0\.0\.0/g, '127.0.0.1').replace(/\/+$/, '');
-      const response = await fetch(`${backendBase}/analyze`, {
+      let endpoint = '/analyze';
+      if (serverUrl && !serverUrl.includes('127.0.0.1') && !serverUrl.includes('localhost')) {
+        endpoint = `${serverUrl.trim().replace(/\/+$/, '')}/analyze`;
+      } else if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        const rawUrl = (serverUrl || 'http://127.0.0.1:8000').trim();
+        endpoint = `${rawUrl.replace(/0\.0\.0\.0/g, '127.0.0.1').replace(/\/+$/, '')}/analyze`;
+      }
+      const response = await fetch(endpoint, {
         method: 'POST',
         body: formData,
       });
@@ -58,7 +63,7 @@ const PredictPage = () => {
       if (!response.ok) {
         throw new Error(data.detail || data.message || `Server error: ${response.status} ${response.statusText}`);
       }
-      
+
       if (!data.primary_diagnosis) {
         throw new Error("Invalid response format from server. Missing primary_diagnosis.");
       }
@@ -72,7 +77,7 @@ const PredictPage = () => {
       });
     } catch (err) {
       console.error('Analysis error:', err);
-      
+
       let errorMessage = err.message || 'Failed to analyze image. Please check your server connection.';
       if (err.name === 'TypeError' && (err.message === 'Failed to fetch' || err.message.includes('NetworkError') || err.message.includes('fetch'))) {
         const rawUrl = (serverUrl || 'http://127.0.0.1:8000').trim();
@@ -81,7 +86,7 @@ const PredictPage = () => {
       }
 
       setError(errorMessage);
-      
+
       toast({
         title: "Analysis failed",
         description: errorMessage,
@@ -108,9 +113,9 @@ const PredictPage = () => {
     <>
       <Helmet>
         <title>Predict - Poultry Disease Detection System</title>
-        <meta 
-          name="description" 
-          content="AI-powered poultry disease classification system using deep learning to detect healthy birds and common diseases." 
+        <meta
+          name="description"
+          content="AI-powered poultry disease classification system using deep learning to detect healthy birds and common diseases."
         />
       </Helmet>
 
@@ -132,9 +137,9 @@ const PredictPage = () => {
                 className="space-y-10"
               >
                 {error && !loading && (
-                  <ErrorAlert 
-                    message={error} 
-                    onDismiss={() => setError(null)} 
+                  <ErrorAlert
+                    message={error}
+                    onDismiss={() => setError(null)}
                   />
                 )}
 
@@ -183,7 +188,7 @@ const PredictPage = () => {
                       <li className="flex items-start gap-5 bg-red-50 p-5 rounded-2xl border border-red-100 hover:border-red-200 transition-colors">
                         <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-red-500 text-white shadow-md flex items-center justify-center font-black text-lg">4</span>
                         <span className="mt-1.5 font-bold text-lg text-gray-900">
-                          <span className="text-red-600 flex items-center gap-2 mb-1"><AlertTriangle className="w-5 h-5"/> Important:</span>
+                          <span className="text-red-600 flex items-center gap-2 mb-1"><AlertTriangle className="w-5 h-5" /> Important:</span>
                           This system is specifically trained for poultry disease detection. Non-poultry images will not yield valid diagnostic results. Please ensure all uploaded images contain poultry subjects for accurate analysis.
                         </span>
                       </li>
@@ -201,7 +206,7 @@ const PredictPage = () => {
                 className="flex flex-col gap-10"
               >
                 <div className="flex justify-end">
-                  <Button 
+                  <Button
                     onClick={handleReset}
                     className="bg-gray-900 text-white hover:bg-primary hover:shadow-xl hover:scale-105 transition-all rounded-full px-8 py-6 text-lg font-bold border-none"
                   >
@@ -220,7 +225,7 @@ const PredictPage = () => {
                   </div>
 
                   <div className="flex-1 h-[450px] overflow-hidden rounded-[2rem] border border-gray-200 shadow-xl">
-                    <ResultsVisualsSection 
+                    <ResultsVisualsSection
                       originalImageBase64={analysisResult?.original_image_base64}
                       heatmapImageBase64={analysisResult?.heatmap_image_base64}
                     />
