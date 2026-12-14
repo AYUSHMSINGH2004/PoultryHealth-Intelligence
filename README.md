@@ -197,18 +197,6 @@ The web client will launch at:
 👉 `http://localhost:5173`
 
 ---
-
-### 3. Recompiling the IEEE Conference Paper
-
-The manuscript contains 9 native Microsoft Word Equation objects (OMML) rendered in *Cambria Math*, 9 high-resolution figures, 9 empirical data tables, and 32 references. To compile the `.docx` document from source:
-
-```bash
-python Poultry_Project/build_paper.py
-```
-
-The resulting pristine document is generated at:  
-`Poultry_Project/PoultryHealth_Intelligence_Paper.docx`
-
 ---
 
 ## 🛠️ Technology Stack
