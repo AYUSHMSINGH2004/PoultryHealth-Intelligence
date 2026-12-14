@@ -6,11 +6,19 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15+-FF6F00?style=flat&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Vite](https://img.shields.io/badge/Vite-5+-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Status: Under Review](https://img.shields.io/badge/Paper_Status-Under_Review_(IEEE_ICRCICN_2027)-blue.svg)]()
 
-> **Official Repository** for the research paper:  
-> *"PoultryHealth Intelligence: Hierarchical Deep Learning and Grounded Generative AI for Poultry Disease Diagnosis"*  
-> **Authors:** Ayush M Singh, Venkata Sriram Topalli 
+> **Official Repository:** [https://github.com/AYUSHMSINGH2004/PoultryHealth-Intelligence.git](https://github.com/AYUSHMSINGH2004/PoultryHealth-Intelligence.git)  
+> **Research Paper:** *"PoultryHealth Intelligence: Hierarchical Deep Learning and Grounded Generative AI for Poultry Disease Diagnosis"*  
+> **Submission Status:** Submitted & Under Review at the **2027 Eighth IEEE International Conference on Research in Computational Intelligence and Communication Networks (IEEE ICRCICN 2027)**  
 > **Affiliation:** School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology (VIT), Vellore, India  
+
+### 👥 Authors & Contact Information
+
+* **Ayush M Singh** — SCOPE, Vellore Institute of Technology, Vellore, India (`ayush.msingh2023@vitstudent.ac.in`)
+* **Venkata Sriram Topalli** — SCOPE, Vellore Institute of Technology, Vellore, India (`venkata.sriram2023@vitstudent.ac.in`)
+* **Maheswari B** — SCOPE, Vellore Institute of Technology, Vellore, India (`maheswari.b@vit.ac.in`)
+* **Rohith R** — SCOPE, Vellore Institute of Technology, Vellore, India (`rohith.r@vit.ac.in`)
 
 ---
 
@@ -90,7 +98,7 @@ All models were evaluated on the exact same held-out validation cohort of **$N =
 ## 📂 Repository Directory Structure
 
 ```text
-PoultryVision_AI/
+PoultryHealth-Intelligence/
 ├── .gitignore                                  # Git exclusion configuration
 ├── README.md                                   # Master project overview & quick start
 ├── fig8_roc_pr_curves.png                      # ROC and PR evaluation curves
@@ -133,6 +141,15 @@ PoultryVision_AI/
 - **Python**: 3.10 or 3.11
 - **Node.js**: v18 or v20+
 - **Gemini API Key**: Obtainable from [Google AI Studio](https://aistudio.google.com/)
+
+---
+
+### 0. Clone the Repository
+
+```bash
+git clone [https://github.com/AYUSHMSINGH2004/PoultryHealth-Intelligence.git](https://github.com/AYUSHMSINGH2004/PoultryHealth-Intelligence.git)
+cd PoultryHealth-Intelligence
+```
 
 ---
 
@@ -206,15 +223,15 @@ The resulting pristine document is generated at:
 
 ## 📜 Citation & Research Attribution
 
-If you use this codebase, models, or empirical findings in your research, please cite our conference paper:
+This manuscript is currently under peer review for **IEEE ICRCICN 2027**. If you use this codebase, models, or empirical findings in your research, please cite:
 
 ```bibtex
-@inproceedings{singh2026poultryhealth,
+@inproceedings{singh2027poultryhealth,
   title     = {PoultryHealth Intelligence: Hierarchical Deep Learning and Grounded Generative AI for Poultry Disease Diagnosis},
-  author    = {Singh, Ayush M and Topalli, Venkata Sriram and Nagaraju, Dega},
-  booktitle = {Proceedings of the International Conference on Applied Artificial Intelligence and Healthcare Informatics},
-  year      = {2026},
-  address   = {Vellore, India},
+  author    = {Singh, Ayush M and Topalli, Venkata Sriram and B, Maheswari and R, Rohith},
+  booktitle = {2027 Eighth IEEE International Conference on Research in Computational Intelligence and Communication Networks (ICRCICN)},
+  year      = {2027},
+  note      = {Submitted / Under Review},
   publisher = {IEEE}
 }
 ```
@@ -226,4 +243,3 @@ If you use this codebase, models, or empirical findings in your research, please
 - **Source Code**: Released under the [MIT License](LICENSE).
 - **Roboflow Dataset**: Provided under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license.
 - **Clinical Protocols**: Grounded strictly in non-confidential disease guidelines published in the *MSD Veterinary Manual*.
-
